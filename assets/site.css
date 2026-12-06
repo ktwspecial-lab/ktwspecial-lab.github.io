@@ -30,3 +30,6 @@ article img { max-height: 35rem; margin-block: 1.25rem; object-fit: contain; }
 footer img { width: 3rem; max-height: 3rem; object-fit: contain; display: inline-block; vertical-align: middle; margin-right: .5rem; }
 
 main { overflow-wrap: anywhere; }
+
+.gallery figure { margin: 0; }
+article figure { margin-inline: 0; }
