@@ -1,6 +1,6 @@
 @import url('restored/school/static/c-animation-styles.css');
 .wow{visibility:visible!important}.form-off{font:16px/1.5 system-ui;color:#333;background:#fff3cd;padding:12px}img{max-width:100%}html{scroll-behavior:smooth} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.cli-background[data-image="true"]{background-image:var(--background-image)!important;background-position:center;background-repeat:no-repeat}
+.cli-background[data-image="true"]{background-image:var(--background-image)!important}
 
 @media(max-width:1199px){[data-public-mobile-content].migration-menu-open{display:flex!important;position:fixed!important;inset:56px 0 auto!important;max-height:calc(100vh - 56px);overflow:auto;background:#bf360c!important;z-index:10000;padding:24px;flex-direction:column}.migration-menu-open nav{display:flex!important;flex-direction:column}.migration-menu-open a{display:block!important;padding:12px}}
 
