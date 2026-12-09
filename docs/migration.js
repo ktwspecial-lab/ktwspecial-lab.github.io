@@ -1,6 +1,10 @@
 /* Independent static behavior; no Craftum account or form service. */
 (()=>{
 'use strict';
+// Resolve inline CSS custom-property URLs against their owning HTML document.
+// The consuming stylesheet otherwise changes their base in nested Pages paths.
+for(const el of document.querySelectorAll('[style]')){for(const name of Array.from(el.style)){const value=el.style.getPropertyValue(name);if(!value.includes('url('))continue;el.style.setProperty(name,value.replace(/url\(\s*(['"]?)([^'"\)]+)\1\s*\)/g,(all,q,url)=>{try{return 'url("'+new URL(url.trim(),document.baseURI).href+'")'}catch{return all}}),el.style.getPropertyPriority(name));}}
+
 const base=new URL('.',document.currentScript.src);
 const labPaths=new Set(['','сотрудничество','если хотите помочь','отделение реабилитации','физическая подготовка','первая помощь','больше фото','page10','идеи и разработки','проект Dалеко Юг-Север','page11']);
 const oldHosts=new Set(['ktwschool.com','wz5285.craftum.io','tk6786.craftum.io']);
