@@ -77,6 +77,16 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(unknown&&!a.hasAttribute('data-submenu'))disable(a,'Действие недоступно во время переноса: исходная цель не сохранена');
   if(/^https?:/.test(a.getAttribute('href')||''))a.rel='noopener noreferrer';
  });
+
+ document.querySelectorAll('img[data-zoomable="true"]').forEach((img,index)=>{
+  if(img.closest('a')||img.src.includes('/assets/archive-home/'))return;
+  const trigger=img.closest('.cli-gallery-pic')||img;
+  trigger.setAttribute('role','button');trigger.tabIndex=0;
+  trigger.setAttribute('aria-label',img.alt?'Открыть фотографию: '+img.alt:'Открыть фотографию '+(index+1));
+  trigger.dataset.migrationPhoto='standalone';
+  trigger.addEventListener('click',()=>showPhoto(img));
+  trigger.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();trigger.click()}});
+ });
  document.querySelectorAll('[data-video-options][data-video]').forEach(box=>{
   let cfg;try{cfg=JSON.parse(box.dataset.videoOptions)}catch{return}
   const id=box.dataset.video;if(cfg.service!=='youtube'||!/^[-_a-zA-Z0-9]{11}$/.test(id))return;
